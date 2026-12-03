@@ -52,6 +52,7 @@ VOR_UPDATED_TIMESTAMP_2 = datetime.fromisoformat('2023-12-03T01:02:03+00:00')
 
 SUBJECT_AREA_NAME_1 = 'subject_area_name_1'
 SUBJECT_AREA_NAME_2 = 'subject_area_name_2'
+SUBJECT_AREA_NAME_3 = 'subject_area_name_3'
 
 MANUSCRIPT_VERSION_1: ApiManuscriptVersionInput = {
     'long_manuscript_identifier': LONG_MANUSCRIPT_ID_1,
@@ -98,8 +99,7 @@ MANUSCRIPT_VERSION_2: ApiManuscriptVersionInput = {
     'rp_publication_timestamp': RP_PUBLICATION_TIMESTAMP_2,
     'vor_publication_date': None,
     'subject_areas': [
-        {'subject_area_name': SUBJECT_AREA_NAME_1},
-        {'subject_area_name': SUBJECT_AREA_NAME_2}
+        {'subject_area_name': SUBJECT_AREA_NAME_3}
     ]
 }
 
