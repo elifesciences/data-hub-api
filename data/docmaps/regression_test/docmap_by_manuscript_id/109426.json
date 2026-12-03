@@ -1,0 +1,653 @@
+{
+    "@context": "https://w3id.org/docmaps/context.jsonld",
+    "type": "docmap",
+    "id": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/by-publisher/elife/get-by-manuscript-id?manuscript_id=109426",
+    "created": "2025-09-30T07:07:50+00:00",
+    "updated": "2025-09-30T07:07:50+00:00",
+    "publisher": {
+        "account": {
+            "id": "https://sciety.org/groups/elife",
+            "service": "https://sciety.org"
+        },
+        "homepage": "https://elifesciences.org/",
+        "id": "https://elifesciences.org/",
+        "logo": "https://sciety.org/static/groups/elife--b560187e-f2fb-4ff9-a861-a204f3fc0fb0.png",
+        "name": "eLife"
+    },
+    "first-step": "_:b0",
+    "steps": {
+        "_:b0": {
+            "actions": [
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "preprint",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.1",
+                            "versionIdentifier": "1",
+                            "license": "http://creativecommons.org/licenses/by/4.0/"
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.1101/2025.09.09.675263",
+                        "versionIdentifier": "1"
+                    },
+                    "status": "under-review",
+                    "happened": "2025-10-24T10:04:02+00:00"
+                },
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.7554/eLife.109426.1",
+                        "versionIdentifier": "1"
+                    },
+                    "status": "draft"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.1101/2025.09.09.675263",
+                    "url": "https://www.biorxiv.org/content/10.1101/2025.09.09.675263v1",
+                    "versionIdentifier": "1",
+                    "published": "2025-09-12",
+                    "content": [
+                        {
+                            "type": "computer-file",
+                            "url": "s3://biorxiv-src-daily/Current_Content/September_2025/14_Sep_25_Batch_2464/0a26fb0a-6e65-1014-b1e9-bca2937f533e.meca"
+                        }
+                    ]
+                }
+            ],
+            "next-step": "_:b1"
+        },
+        "_:b1": {
+            "actions": [
+                {
+                    "participants": [
+                        {
+                            "actor": {
+                                "name": "anonymous",
+                                "type": "person"
+                            },
+                            "role": "peer-reviewer"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "type": "review-article",
+                            "published": "2025-12-22T10:08:02.521412+00:00",
+                            "updated": "2025-12-22T10:08:02.521412+00:00",
+                            "doi": "10.7554/eLife.109426.1.sa0",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "url": "https://doi.org/10.7554/eLife.109426.1.sa0",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://hypothes.is/a/Ge2TFt8eEfCc09s1x2SHDg"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/articles/activity/10.1101/2025.09.09.675263#hypothesis:Ge2TFt8eEfCc09s1x2SHDg"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/evaluations/hypothesis:Ge2TFt8eEfCc09s1x2SHDg/content"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=Ge2TFt8eEfCc09s1x2SHDg"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "participants": [
+                        {
+                            "actor": {
+                                "name": "anonymous",
+                                "type": "person"
+                            },
+                            "role": "peer-reviewer"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "type": "review-article",
+                            "published": "2025-12-22T10:08:02.985562+00:00",
+                            "updated": "2025-12-22T10:08:02.985562+00:00",
+                            "doi": "10.7554/eLife.109426.1.sa1",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "url": "https://doi.org/10.7554/eLife.109426.1.sa1",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://hypothes.is/a/GjKxlN8eEfC7sxfqUVJOSw"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/articles/activity/10.1101/2025.09.09.675263#hypothesis:GjKxlN8eEfC7sxfqUVJOSw"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/evaluations/hypothesis:GjKxlN8eEfC7sxfqUVJOSw/content"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=GjKxlN8eEfC7sxfqUVJOSw"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "participants": [
+                        {
+                            "actor": {
+                                "type": "person",
+                                "id": "https://orcid.org/0000-0001-5880-6064",
+                                "name": "Hiromu Tanimoto",
+                                "firstName": "Hiromu",
+                                "surname": "Tanimoto",
+                                "_relatesToOrganization": "Tohoku University, Japan",
+                                "affiliation": {
+                                    "id": "https://ror.org/01dq60k83",
+                                    "type": "organization",
+                                    "name": "Tohoku University",
+                                    "location": "Sendai, Japan"
+                                }
+                            },
+                            "role": "editor"
+                        },
+                        {
+                            "actor": {
+                                "type": "person",
+                                "id": "https://orcid.org/0000-0002-4749-8913",
+                                "name": "Sofia Araújo",
+                                "firstName": "Sofia",
+                                "_middleName": "J",
+                                "surname": "Araújo",
+                                "_relatesToOrganization": "Universitat de Barcelona, Spain",
+                                "affiliation": {
+                                    "id": "https://ror.org/021018s57",
+                                    "type": "organization",
+                                    "name": "Universitat de Barcelona",
+                                    "location": "Barcelona, Spain"
+                                }
+                            },
+                            "role": "senior-editor"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "type": "evaluation-summary",
+                            "published": "2025-12-22T10:08:03.304691+00:00",
+                            "updated": "2025-12-22T10:08:03.304691+00:00",
+                            "doi": "10.7554/eLife.109426.1.sa2",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "url": "https://doi.org/10.7554/eLife.109426.1.sa2",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://hypothes.is/a/GmU6ut8eEfCsRDvpD-ctEA"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/articles/activity/10.1101/2025.09.09.675263#hypothesis:GmU6ut8eEfCsRDvpD-ctEA"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/evaluations/hypothesis:GmU6ut8eEfCsRDvpD-ctEA/content"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=GmU6ut8eEfCsRDvpD-ctEA"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "preprint",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.1",
+                            "versionIdentifier": "1",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "content": [
+                                {
+                                    "type": "computer-file",
+                                    "url": "s3://prod-elife-epp-meca/reviewed-preprints/109426-v1-meca.zip"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.1101/2025.09.09.675263",
+                        "versionIdentifier": "1"
+                    },
+                    "status": "peer-reviewed"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.1101/2025.09.09.675263",
+                    "url": "https://www.biorxiv.org/content/10.1101/2025.09.09.675263v1",
+                    "versionIdentifier": "1"
+                }
+            ],
+            "next-step": "_:b2",
+            "previous-step": "_:b0"
+        },
+        "_:b2": {
+            "actions": [
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "preprint",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.1",
+                            "versionIdentifier": "1",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "published": "2025-12-22T14:00:00+00:00",
+                            "partOf": {
+                                "type": "manuscript",
+                                "doi": "10.7554/eLife.109426",
+                                "identifier": "109426",
+                                "subjectDisciplines": [
+                                    "Cell Biology"
+                                ],
+                                "published": "2025-12-22T14:00:00+00:00",
+                                "volumeIdentifier": "14",
+                                "electronicArticleIdentifier": "RP109426",
+                                "complement": []
+                            }
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.7554/eLife.109426.1",
+                        "versionIdentifier": "1"
+                    },
+                    "status": "manuscript-published"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.1101/2025.09.09.675263",
+                    "url": "https://www.biorxiv.org/content/10.1101/2025.09.09.675263v1",
+                    "versionIdentifier": "1"
+                },
+                {
+                    "type": "review-article",
+                    "doi": "10.7554/eLife.109426.1.sa0"
+                },
+                {
+                    "type": "review-article",
+                    "doi": "10.7554/eLife.109426.1.sa1"
+                },
+                {
+                    "type": "evaluation-summary",
+                    "doi": "10.7554/eLife.109426.1.sa2"
+                }
+            ],
+            "next-step": "_:b3",
+            "previous-step": "_:b1"
+        },
+        "_:b3": {
+            "actions": [
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "preprint",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.2",
+                            "versionIdentifier": "2",
+                            "license": "http://creativecommons.org/licenses/by/4.0/"
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.1101/2025.09.09.675263",
+                        "versionIdentifier": "2"
+                    },
+                    "status": "under-review",
+                    "happened": "2026-04-14T08:33:36+00:00"
+                },
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.7554/eLife.109426.2",
+                        "versionIdentifier": "2"
+                    },
+                    "status": "draft"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.1101/2025.09.09.675263",
+                    "url": "https://www.biorxiv.org/content/10.1101/2025.09.09.675263v2",
+                    "versionIdentifier": "2",
+                    "published": "2026-04-13",
+                    "content": [
+                        {
+                            "type": "computer-file",
+                            "url": "s3://biorxiv-src-daily/Current_Content/April_2026/14_Apr_26_Batch_2675/8a86a8bc-6f2b-1014-9f69-837561a69c8a.meca"
+                        }
+                    ]
+                }
+            ],
+            "next-step": "_:b4",
+            "previous-step": "_:b2"
+        },
+        "_:b4": {
+            "actions": [
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "reply",
+                            "published": "2026-06-16T20:39:31.035850+00:00",
+                            "updated": "2026-06-16T20:39:31.035850+00:00",
+                            "doi": "10.7554/eLife.109426.2.sa0",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "url": "https://doi.org/10.7554/eLife.109426.2.sa0",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://hypothes.is/a/efC1fmnDEfGED9ceQw73Jg"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/articles/activity/10.1101/2025.09.09.675263#hypothesis:efC1fmnDEfGED9ceQw73Jg"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/evaluations/hypothesis:efC1fmnDEfGED9ceQw73Jg/content"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=efC1fmnDEfGED9ceQw73Jg"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "participants": [
+                        {
+                            "actor": {
+                                "name": "anonymous",
+                                "type": "person"
+                            },
+                            "role": "peer-reviewer"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "type": "review-article",
+                            "published": "2026-06-16T20:39:31.400441+00:00",
+                            "updated": "2026-06-16T20:39:31.400441+00:00",
+                            "doi": "10.7554/eLife.109426.2.sa1",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "url": "https://doi.org/10.7554/eLife.109426.2.sa1",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://hypothes.is/a/eif5qGnDEfGKsmvAI60VCQ"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/articles/activity/10.1101/2025.09.09.675263#hypothesis:eif5qGnDEfGKsmvAI60VCQ"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/evaluations/hypothesis:eif5qGnDEfGKsmvAI60VCQ/content"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=eif5qGnDEfGKsmvAI60VCQ"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "participants": [
+                        {
+                            "actor": {
+                                "type": "person",
+                                "id": "https://orcid.org/0000-0001-5880-6064",
+                                "name": "Hiromu Tanimoto",
+                                "firstName": "Hiromu",
+                                "surname": "Tanimoto",
+                                "_relatesToOrganization": "Tohoku University, Japan",
+                                "affiliation": {
+                                    "id": "https://ror.org/01dq60k83",
+                                    "type": "organization",
+                                    "name": "Tohoku University",
+                                    "location": "Sendai, Japan"
+                                }
+                            },
+                            "role": "editor"
+                        },
+                        {
+                            "actor": {
+                                "type": "person",
+                                "id": "https://orcid.org/0000-0002-4749-8913",
+                                "name": "Sofia Araújo",
+                                "firstName": "Sofia",
+                                "_middleName": "J",
+                                "surname": "Araújo",
+                                "_relatesToOrganization": "Universitat de Barcelona, Spain",
+                                "affiliation": {
+                                    "id": "https://ror.org/021018s57",
+                                    "type": "organization",
+                                    "name": "Universitat de Barcelona",
+                                    "location": "Barcelona, Spain"
+                                }
+                            },
+                            "role": "senior-editor"
+                        }
+                    ],
+                    "outputs": [
+                        {
+                            "type": "evaluation-summary",
+                            "published": "2026-06-16T20:39:31.816475+00:00",
+                            "updated": "2026-06-16T20:39:31.816475+00:00",
+                            "doi": "10.7554/eLife.109426.2.sa2",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "url": "https://doi.org/10.7554/eLife.109426.2.sa2",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://hypothes.is/a/emfhdmnDEfGJqKvR4XEVxQ"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/articles/activity/10.1101/2025.09.09.675263#hypothesis:emfhdmnDEfGJqKvR4XEVxQ"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://sciety.org/evaluations/hypothesis:emfhdmnDEfGJqKvR4XEVxQ/content"
+                                },
+                                {
+                                    "type": "web-page",
+                                    "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=emfhdmnDEfGJqKvR4XEVxQ"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "preprint",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.2",
+                            "versionIdentifier": "2",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "content": [
+                                {
+                                    "type": "computer-file",
+                                    "url": "s3://prod-elife-epp-meca/reviewed-preprints/109426-v2-meca.zip"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.1101/2025.09.09.675263",
+                        "versionIdentifier": "2"
+                    },
+                    "status": "revised"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.1101/2025.09.09.675263",
+                    "url": "https://www.biorxiv.org/content/10.1101/2025.09.09.675263v2",
+                    "versionIdentifier": "2"
+                }
+            ],
+            "next-step": "_:b5",
+            "previous-step": "_:b3"
+        },
+        "_:b5": {
+            "actions": [
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "preprint",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.2",
+                            "versionIdentifier": "2",
+                            "license": "http://creativecommons.org/licenses/by/4.0/",
+                            "published": "2026-06-18T14:00:00+00:00",
+                            "partOf": {
+                                "type": "manuscript",
+                                "doi": "10.7554/eLife.109426",
+                                "identifier": "109426",
+                                "subjectDisciplines": [
+                                    "Physiology"
+                                ],
+                                "published": "2025-12-22T14:00:00+00:00",
+                                "volumeIdentifier": "14",
+                                "electronicArticleIdentifier": "RP109426",
+                                "complement": []
+                            }
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "preprint",
+                        "doi": "10.7554/eLife.109426.2",
+                        "versionIdentifier": "2"
+                    },
+                    "status": "manuscript-published"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.1101/2025.09.09.675263",
+                    "url": "https://www.biorxiv.org/content/10.1101/2025.09.09.675263v2",
+                    "versionIdentifier": "2"
+                },
+                {
+                    "type": "reply",
+                    "doi": "10.7554/eLife.109426.2.sa0"
+                },
+                {
+                    "type": "review-article",
+                    "doi": "10.7554/eLife.109426.2.sa1"
+                },
+                {
+                    "type": "evaluation-summary",
+                    "doi": "10.7554/eLife.109426.2.sa2"
+                }
+            ],
+            "next-step": "_:b6",
+            "previous-step": "_:b4"
+        },
+        "_:b6": {
+            "actions": [
+                {
+                    "participants": [],
+                    "outputs": [
+                        {
+                            "type": "version-of-record",
+                            "identifier": "109426",
+                            "doi": "10.7554/eLife.109426.3",
+                            "versionIdentifier": "3",
+                            "published": "2026-10-01",
+                            "url": "https://doi.org/10.7554/eLife.109426.3",
+                            "content": [
+                                {
+                                    "type": "web-page",
+                                    "url": "https://elifesciences.org/articles/109426v1"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "assertions": [
+                {
+                    "item": {
+                        "type": "version-of-record",
+                        "doi": "10.7554/eLife.109426.3",
+                        "versionIdentifier": "3"
+                    },
+                    "status": "vor-published"
+                }
+            ],
+            "inputs": [
+                {
+                    "type": "preprint",
+                    "doi": "10.7554/eLife.109426.2",
+                    "identifier": "109426",
+                    "versionIdentifier": "2"
+                }
+            ],
+            "previous-step": "_:b5"
+        }
+    }
+}

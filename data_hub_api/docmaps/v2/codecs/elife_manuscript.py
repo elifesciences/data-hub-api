@@ -184,7 +184,8 @@ def get_sorted_elife_manuscript_part_of_section_complement(
 
 
 def get_elife_manuscript_part_of_section(
-    query_result_item: ApiInput
+    query_result_item: ApiInput,
+    manuscript_version: ApiManuscriptVersionInput
 ) -> DocmapPublishedElifeManuscriptPartOf:
     first_manuscript_version = query_result_item['manuscript_versions'][0]
     assert first_manuscript_version['rp_publication_timestamp']
@@ -193,7 +194,7 @@ def get_elife_manuscript_part_of_section(
         'doi': query_result_item['elife_doi'],
         'identifier': query_result_item['manuscript_id'],
         'subjectDisciplines': get_elife_manuscript_subject_disciplines(
-            first_manuscript_version['subject_areas']
+            manuscript_version['subject_areas']
         ),
         'published': first_manuscript_version['rp_publication_timestamp'].isoformat(),
         'volumeIdentifier': get_elife_manuscript_volume(first_manuscript_version),
@@ -222,7 +223,8 @@ def get_docmap_elife_manuscript_output_for_published_step(
             manuscript_version['rp_publication_timestamp'].isoformat()
         ),
         'partOf': get_elife_manuscript_part_of_section(
-            query_result_item=query_result_item
+            query_result_item=query_result_item,
+            manuscript_version=manuscript_version
         )
     }
 
