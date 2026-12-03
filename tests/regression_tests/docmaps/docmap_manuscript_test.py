@@ -37,6 +37,7 @@ MANUSCRIPT_ID_LIST = [
     '110004',  # new bioRxiv preprint server prefix with evaluations
     '110458',  # new medRxiv preprint server prefix
     '90679',  # Has deleted annotations
+    '109426',  # Has changes MSA
 ]
 
 
