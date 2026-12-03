@@ -45,6 +45,7 @@ from tests.unit_tests.docmaps.v2.test_data import (
     MANUSCRIPT_VERSION_2,
     SUBJECT_AREA_NAME_1,
     SUBJECT_AREA_NAME_2,
+    SUBJECT_AREA_NAME_3,
     VOR_PUBLICATION_DATE_1,
     VOR_VERSIONS_1,
     VOR_VERSIONS_2
@@ -303,6 +304,29 @@ class TestIterElifeManuscriptPartOfSection:
         )['published']
         assert published_for_first_version == RP_PUBLICATION_TIMESTAMP_1.isoformat()
         assert published_for_second_version == RP_PUBLICATION_TIMESTAMP_1.isoformat()
+
+    def test_should_populate_subject_disciplines_from_given_manuscript_version(self):
+        subject_disciplines_for_first_version = get_elife_manuscript_part_of_section(
+            query_result_item=DOCMAPS_QUERY_RESULT_ITEM_2,
+            manuscript_version=MANUSCRIPT_VERSION_1
+        )['subjectDisciplines']
+        subject_disciplines_for_second_version = get_elife_manuscript_part_of_section(
+            query_result_item=DOCMAPS_QUERY_RESULT_ITEM_2,
+            manuscript_version=MANUSCRIPT_VERSION_2
+        )['subjectDisciplines']
+        assert subject_disciplines_for_first_version == [SUBJECT_AREA_NAME_1, SUBJECT_AREA_NAME_2]
+        assert subject_disciplines_for_second_version == [SUBJECT_AREA_NAME_3]
+
+    def test_should_not_populate_subject_disciplines_if_given_version_has_no_subject_areas(self):
+        manuscript_version = {
+            **MANUSCRIPT_VERSION_2,
+            'subject_areas': []
+        }
+        result = get_elife_manuscript_part_of_section(
+            query_result_item=DOCMAPS_QUERY_RESULT_ITEM_2,
+            manuscript_version=manuscript_version
+        )
+        assert result['subjectDisciplines'] is None
 
     def test_should_not_have_complement_if_related_content_is_not_available(self):
         result_without_related_content = get_elife_manuscript_part_of_section(
