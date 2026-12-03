@@ -184,7 +184,8 @@ def get_sorted_elife_manuscript_part_of_section_complement(
 
 
 def get_elife_manuscript_part_of_section(
-    query_result_item: ApiInput
+    query_result_item: ApiInput,
+    manuscript_version: ApiManuscriptVersionInput  # pylint: disable=unused-argument
 ) -> DocmapPublishedElifeManuscriptPartOf:
     first_manuscript_version = query_result_item['manuscript_versions'][0]
     assert first_manuscript_version['rp_publication_timestamp']
@@ -222,7 +223,8 @@ def get_docmap_elife_manuscript_output_for_published_step(
             manuscript_version['rp_publication_timestamp'].isoformat()
         ),
         'partOf': get_elife_manuscript_part_of_section(
-            query_result_item=query_result_item
+            query_result_item=query_result_item,
+            manuscript_version=manuscript_version
         )
     }
 
