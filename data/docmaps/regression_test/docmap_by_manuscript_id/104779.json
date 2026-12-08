@@ -226,11 +226,11 @@
                                 "name": "Kristine Krug",
                                 "firstName": "Kristine",
                                 "surname": "Krug",
-                                "_relatesToOrganization": "Otto-von-Guericke University Magdeburg, Germany",
+                                "_relatesToOrganization": "Otto-von-Guericke-Universität Magdeburg, Germany",
                                 "affiliation": {
                                     "id": "https://ror.org/00ggpsq73",
                                     "type": "organization",
-                                    "name": "Otto-von-Guericke University Magdeburg",
+                                    "name": "Otto-von-Guericke-Universität Magdeburg",
                                     "location": "Magdeburg, Germany"
                                 }
                             },
