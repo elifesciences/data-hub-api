@@ -2,7 +2,10 @@ from unittest.mock import patch
 
 import pytest
 
-from data_hub_api.docmaps.v2.api_input_typing import ApiManuscriptVersionInput
+from data_hub_api.docmaps.v2.api_input_typing import (
+    ApiEvaluationInput,
+    ApiManuscriptVersionInput
+)
 from data_hub_api.docmaps.v2.codecs.elife_manuscript import get_elife_manuscript_version_doi
 from data_hub_api.docmaps.v2.codecs import evaluation as evaluation_module
 from data_hub_api.docmaps.v2.codecs.evaluation import (
@@ -11,9 +14,12 @@ from data_hub_api.docmaps.v2.codecs.evaluation import (
     DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE,
     DOI_ROOT_URL,
     HYPOTHESIS_URL,
+    REVIEW_AUTHORSHIP_INDIVIDUAL,
+    REVIEW_AUTHORSHIP_JOINT,
     SCIETY_ARTICLES_ACTIVITY_URL,
     SCIETY_ARTICLES_EVALUATIONS_URL,
     get_anonymous_reviewer_participant,
+    get_docmap_actions_for_evaluations,
     get_docmap_affiliation,
     get_docmap_affiliation_location,
     get_docmap_evaluation_content_url_for_data_hub,
@@ -28,6 +34,7 @@ from data_hub_api.docmaps.v2.codecs.evaluation import (
     get_docmap_evaluation_participants_for_evalution_summary_type,
     get_docmap_evaluation_participants_for_review_article_type,
     get_docmap_evaluation_type_form_tags,
+    get_docmap_review_authorship,
     get_first_line_of_annotation_content_without_markdown,
     get_named_reviewer_participant,
     get_elife_evaluation_doi,
@@ -225,6 +232,32 @@ class TestGetDocmapEvaluationOutput:
                 preprint_doi=DOI_1
             )
         }
+
+    def test_should_add_review_authorship_if_defined(self):
+        result = get_docmap_evaluation_output(
+            query_result_item=DOCMAPS_QUERY_RESULT_ITEM_1,
+            manuscript_version=MANUSCRIPT_VERSION_1,
+            hypothesis_id=HYPOTHESIS_ID_1,
+            evaluation_suffix=EVALUATION_SUFFIX_1,
+            annotation_created_timestamp=ANNOTATION_CREATED_TIMESTAMP_1,
+            annotation_updated_timestamp=ANNOTATION_UPDATED_TIMESTAMP_1,
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE,
+            review_authorship=REVIEW_AUTHORSHIP_JOINT
+        )
+        assert result.get('_reviewAuthorship') == REVIEW_AUTHORSHIP_JOINT
+
+    def test_should_not_add_review_authorship_if_none(self):
+        result = get_docmap_evaluation_output(
+            query_result_item=DOCMAPS_QUERY_RESULT_ITEM_1,
+            manuscript_version=MANUSCRIPT_VERSION_1,
+            hypothesis_id=HYPOTHESIS_ID_1,
+            evaluation_suffix=EVALUATION_SUFFIX_1,
+            annotation_created_timestamp=ANNOTATION_CREATED_TIMESTAMP_1,
+            annotation_updated_timestamp=ANNOTATION_UPDATED_TIMESTAMP_1,
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE,
+            review_authorship=None
+        )
+        assert '_reviewAuthorship' not in result
 
 
 class TestGetEvaluationsTypeFromTags:
@@ -478,6 +511,122 @@ class TestGetFirstLineOfAnnotationContentWithoutMarkdown:
             '  **R\\eviewer #2:** '
         )
         assert result == 'Reviewer #2:'
+
+
+class TestGetDocmapReviewAuthorship:
+    @pytest.mark.parametrize(
+        'annotation_content',
+        [
+            'Joint Public Review:',
+            '**Joint Public Review:**\n\nbody',
+            'Combined Public Review:',
+            'Consensus Public Review:'
+        ]
+    )
+    def test_should_return_joint_for_joint_review_heading(self, annotation_content: str):
+        result = get_docmap_review_authorship(
+            evaluation={
+                **REVIEW_ARTICLE_EVALUATION_1,
+                'annotation_content': annotation_content
+            },
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE
+        )
+        assert result == REVIEW_AUTHORSHIP_JOINT
+
+    @pytest.mark.parametrize(
+        'annotation_content',
+        [
+            'Reviewer #1 (Public Review):',
+            '**Reviewer #2 (Public review):**\n\nbody',
+            'Reviewer # 2',
+            'Review #2',
+            'Reviewing #2',
+            'reviewer#2',
+            'Reviewer #1:\n\n> Joint Public Review:\nbody'
+        ]
+    )
+    def test_should_return_individual_for_numbered_review_heading(self, annotation_content: str):
+        result = get_docmap_review_authorship(
+            evaluation={
+                **REVIEW_ARTICLE_EVALUATION_1,
+                'annotation_content': annotation_content
+            },
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE
+        )
+        assert result == REVIEW_AUTHORSHIP_INDIVIDUAL
+
+    @pytest.mark.parametrize(
+        'annotation_content',
+        [
+            None,
+            '',
+            'annotation_content_1',
+            (
+                'This Reviewed Preprint was assessed by the Reviewing Editor '
+                'without further input from the original reviewers.'
+            ),
+            'During the revision the editors invited a third reviewer to comment.'
+        ]
+    )
+    def test_should_return_none_for_editor_assessed_or_unrecognised_heading(
+        self,
+        annotation_content: str
+    ):
+        result = get_docmap_review_authorship(
+            evaluation={
+                **REVIEW_ARTICLE_EVALUATION_1,
+                'annotation_content': annotation_content
+            },
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE
+        )
+        assert result is None
+
+    @pytest.mark.parametrize(
+        'docmap_evaluation_type',
+        [DOCMAP_EVALUATION_TYPE_FOR_EVALUATION_SUMMARY, DOCMAP_EVALUATION_TYPE_FOR_REPLY]
+    )
+    def test_should_return_none_for_non_review_article_type(self, docmap_evaluation_type: str):
+        result = get_docmap_review_authorship(
+            evaluation={
+                **REVIEW_ARTICLE_EVALUATION_1,
+                'annotation_content': 'Joint Public Review:'
+            },
+            docmap_evaluation_type=docmap_evaluation_type
+        )
+        assert result is None
+
+
+class TestGetDocmapActionsForEvaluations:
+    def _get_evaluation_output(self, annotation_content: str, docmap_evaluation_type: str):
+        evaluation: ApiEvaluationInput = {
+            **REVIEW_ARTICLE_EVALUATION_1,
+            'annotation_content': annotation_content
+        }
+        action = get_docmap_actions_for_evaluations(
+            query_result_item=DOCMAPS_QUERY_RESULT_ITEM_1,
+            manuscript_version=MANUSCRIPT_VERSION_1,
+            evaluation=evaluation,
+            hypothesis_id=HYPOTHESIS_ID_1,
+            evaluation_suffix=EVALUATION_SUFFIX_1,
+            annotation_created_timestamp=ANNOTATION_CREATED_TIMESTAMP_1,
+            annotation_updated_timestamp=ANNOTATION_UPDATED_TIMESTAMP_1,
+            docmap_evaluation_type=docmap_evaluation_type
+        )
+        return action['outputs'][0]
+
+    def test_should_add_review_authorship_to_review_article_output(self):
+        output = self._get_evaluation_output(
+            annotation_content='**Joint Public Review:**\n\nbody',
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE
+        )
+        assert output.get('_reviewAuthorship') == REVIEW_AUTHORSHIP_JOINT
+
+    def test_should_not_add_review_authorship_to_reply_output(self):
+        output = self._get_evaluation_output(
+            annotation_content='Joint Public Review:',
+            docmap_evaluation_type=DOCMAP_EVALUATION_TYPE_FOR_REPLY
+        )
+        assert '_reviewAuthorship' not in output
 
 
 class TestGetDocmapEvaluationParticipantsForReviewArticleType:

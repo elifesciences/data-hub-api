@@ -21,7 +21,8 @@ DocmapEvaluationOutput = TypedDict(
         'updated': NotRequired[timestamp_str],
         'license': str,
         'url': Optional[str],
-        'content': Sequence[DocmapContent]
+        'content': Sequence[DocmapContent],
+        '_reviewAuthorship': NotRequired[str]
     }
 )
 
