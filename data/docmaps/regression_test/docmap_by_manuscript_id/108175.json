@@ -135,7 +135,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=3AWo-p0JEfCCn8cAN9MGcA"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "individual"
                         }
                     ]
                 },
@@ -174,7 +175,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=6KHPbJ0JEfCe_9cH1x9fkQ"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "individual"
                         }
                     ]
                 },
@@ -213,7 +215,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=9up7lp0JEfCALX8jxWyV7A"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "individual"
                         }
                     ]
                 },
@@ -514,7 +517,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=-mxc5tqSEfC_1gtyEUIF9A"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "individual"
                         }
                     ]
                 },
@@ -553,7 +557,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=AIzYYtqTEfCsOYPMQLmTCg"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "individual"
                         }
                     ]
                 },
@@ -592,7 +597,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=BHM-vNqTEfCcJ_uIuW6AOQ"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "individual"
                         }
                     ]
                 },

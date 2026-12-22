@@ -104,7 +104,8 @@
                                     "type": "web-page",
                                     "url": "https://data-hub-api.elifesciences.org/enhanced-preprints/docmaps/v2/evaluation/get-by-evaluation-id?evaluation_id=VZA2tNRwEe2Gn6fVyZDsZw"
                                 }
-                            ]
+                            ],
+                            "_reviewAuthorship": "joint"
                         }
                     ]
                 },

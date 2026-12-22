@@ -35,6 +35,9 @@ DOCMAP_EVALUATION_TYPE_FOR_EVALUATION_SUMMARY = 'evaluation-summary'
 DOCMAP_EVALUATION_TYPE_FOR_REPLY = 'reply'
 DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE = 'review-article'
 
+REVIEW_AUTHORSHIP_INDIVIDUAL = 'individual'
+REVIEW_AUTHORSHIP_JOINT = 'joint'
+
 JOINT_REVIEW_REGEX = re.compile(r'joint|combined|consensus', re.IGNORECASE)
 NUMBERED_REVIEW_REGEX = re.compile(r'^review(?:er|ing)?\s*#?\s*(\d+)', re.IGNORECASE)
 EDITOR_ASSESSED_NOTE_REGEX = re.compile(
@@ -159,7 +162,8 @@ def get_docmap_evaluation_output(
     evaluation_suffix: str,
     annotation_created_timestamp: datetime,
     annotation_updated_timestamp: datetime,
-    docmap_evaluation_type: str
+    docmap_evaluation_type: str,
+    review_authorship: Optional[str] = None
 ) -> DocmapEvaluationOutput:
     preprint_doi = manuscript_version['preprint_doi']
     elife_evaluation_doi = get_elife_evaluation_doi(
@@ -167,7 +171,7 @@ def get_docmap_evaluation_output(
         elife_doi=query_result_item['elife_doi'],
         evaluation_suffix=evaluation_suffix
     )
-    return {
+    evaluation_output: DocmapEvaluationOutput = {
         'type': docmap_evaluation_type,
         'published': annotation_created_timestamp.isoformat(),
         'updated': annotation_updated_timestamp.isoformat(),
@@ -179,6 +183,9 @@ def get_docmap_evaluation_output(
             preprint_doi=preprint_doi
         )
     }
+    if review_authorship:
+        evaluation_output['_reviewAuthorship'] = review_authorship
+    return evaluation_output
 
 
 def has_tag_containing(tags: list, text: str) -> bool:
@@ -234,6 +241,24 @@ def get_first_line_of_annotation_content_without_markdown(
         return ''
     first_line = annotation_content.split('\n', 1)[0]
     return re.sub(r'[*\\]', '', first_line).strip()
+
+
+def get_docmap_review_authorship(
+    evaluation: ApiEvaluationInput,
+    docmap_evaluation_type: str
+) -> Optional[str]:
+    # same heading checks, in the same order, as the review-article participants;
+    # editor-assessed or unrecognised headings have no authorship
+    if docmap_evaluation_type != DOCMAP_EVALUATION_TYPE_FOR_REVIEW_ARTICLE:
+        return None
+    first_line = get_first_line_of_annotation_content_without_markdown(
+        evaluation['annotation_content']
+    )
+    if JOINT_REVIEW_REGEX.search(first_line):
+        return REVIEW_AUTHORSHIP_JOINT
+    if NUMBERED_REVIEW_REGEX.match(first_line):
+        return REVIEW_AUTHORSHIP_INDIVIDUAL
+    return None
 
 
 def get_reviewer_participants_for_joint_review(
@@ -449,7 +474,11 @@ def get_docmap_actions_for_evaluations(
                 annotation_created_timestamp=annotation_created_timestamp,
                 annotation_updated_timestamp=annotation_updated_timestamp,
                 evaluation_suffix=evaluation_suffix,
-                docmap_evaluation_type=docmap_evaluation_type
+                docmap_evaluation_type=docmap_evaluation_type,
+                review_authorship=get_docmap_review_authorship(
+                    evaluation=evaluation,
+                    docmap_evaluation_type=docmap_evaluation_type
+                )
             )
         ]
     }

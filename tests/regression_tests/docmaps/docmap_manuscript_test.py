@@ -38,6 +38,7 @@ MANUSCRIPT_ID_LIST = [
     '110458',  # new medRxiv preprint server prefix
     '90679',  # Has deleted annotations
     '109426',  # Has changes MSA
+    '100097',  # Has joint, individual, and editor-assessed note
 ]
 
 
